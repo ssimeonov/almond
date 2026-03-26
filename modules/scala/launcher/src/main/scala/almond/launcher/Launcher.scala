@@ -404,7 +404,7 @@ object Launcher extends CaseApp[LauncherOptions] {
           val err          = ExecuteError.error(fansi.Color.Red, fansi.Color.Green, Some(e), "")
           val errMsg = firstMessage.publish(
             Execute.errorType,
-            Execute.Error("", "", List(err.message))
+            Execute.Error(err.name, err.message, err.stackTrace)
           )
           try
             conn.send(Channel.Publish, errMsg.asRawMessage).unsafeRunSync()(kernelThreads.ioRuntime)
